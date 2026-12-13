@@ -147,8 +147,15 @@
           <h2 class="section-title" id="cake-title">Make a Birthday Wish</h2>
           <p class="section-desc" id="cake-subtitle"></p>
 
-          <div class="cake-stage">
-            <svg class="pastel-cake-svg" viewBox="0 0 320 260" role="img" aria-label="Kue Ulang Tahun Pastel dengan 5 Lilin">
+          <div class="cake-stage" id="cake-stage">
+            <svg
+              class="pastel-cake-svg"
+              id="cake-tap-target"
+              viewBox="0 0 320 260"
+              role="button"
+              tabindex="0"
+              aria-label="Kue ulang tahun pastel. Ketuk kue untuk menyalakan lilin kembali saat sudah padam."
+            >
               <!-- Piring kue -->
               <ellipse cx="160" cy="232" rx="126" ry="18" fill="#FFF9FB" stroke="#E8B4C4" stroke-width="3" />
               <!-- Layer bawah -->
@@ -165,41 +172,71 @@
               <circle cx="160" cy="208" r="5" fill="#FFF9FB" />
               <circle cx="215" cy="204" r="5" fill="#FF8FAB" />
 
-              <!-- 5 Lilin Interaktif -->
-              <g class="candle" data-candle="0" tabindex="0" role="button" aria-label="Lilin 1">
+              <!-- 5 Lilin dengan Animasi Mati (Asap) & Menyala Kembali -->
+              <g class="candle" data-candle="0" style="--candle-delay: 0ms;">
                 <rect x="110" y="64" width="10" height="38" rx="4" fill="#FFF5F7" stroke="#E07A96" stroke-width="2" />
-                <path class="flame" d="M115 44 C121 52, 121 60, 115 62 C109 60, 109 52, 115 44 Z" fill="#FFB703" />
-                <circle class="flame-glow" cx="115" cy="54" r="10" fill="#FFE69A" opacity="0.45" />
+                <line x1="115" y1="60" x2="115" y2="64" stroke="#7D5B65" stroke-width="2" stroke-linecap="round" />
+                <circle class="smoke-puff smoke-1" cx="115" cy="54" r="4.5" fill="#E8D7DF" />
+                <circle class="smoke-puff smoke-2" cx="118" cy="48" r="6" fill="#F2E5EB" />
+                <circle class="flame-glow" cx="115" cy="54" r="11" fill="#FFE69A" opacity="0.5" />
+                <path class="flame" d="M115 43 C121 51, 121 59, 115 61 C109 59, 109 51, 115 43 Z" fill="#FFB703" />
               </g>
-              <g class="candle" data-candle="1" tabindex="0" role="button" aria-label="Lilin 2">
+              <g class="candle" data-candle="1" style="--candle-delay: 80ms;">
                 <rect x="132" y="58" width="10" height="44" rx="4" fill="#FAD2E1" stroke="#E07A96" stroke-width="2" />
-                <path class="flame" d="M137 38 C143 46, 143 54, 137 56 C131 54, 131 46, 137 38 Z" fill="#FFB703" />
-                <circle class="flame-glow" cx="137" cy="48" r="10" fill="#FFE69A" opacity="0.45" />
+                <line x1="137" y1="54" x2="137" y2="58" stroke="#7D5B65" stroke-width="2" stroke-linecap="round" />
+                <circle class="smoke-puff smoke-1" cx="137" cy="48" r="4.5" fill="#E8D7DF" />
+                <circle class="smoke-puff smoke-2" cx="140" cy="42" r="6" fill="#F2E5EB" />
+                <circle class="flame-glow" cx="137" cy="48" r="11" fill="#FFE69A" opacity="0.5" />
+                <path class="flame" d="M137 37 C143 45, 143 53, 137 55 C131 53, 131 45, 137 37 Z" fill="#FFB703" />
               </g>
-              <g class="candle" data-candle="2" tabindex="0" role="button" aria-label="Lilin 3">
+              <g class="candle" data-candle="2" style="--candle-delay: 160ms;">
                 <rect x="155" y="54" width="10" height="48" rx="4" fill="#FFF5F7" stroke="#D4748B" stroke-width="2" />
-                <path class="flame" d="M160 34 C166 42, 166 50, 160 52 C154 50, 154 42, 160 34 Z" fill="#FFB703" />
-                <circle class="flame-glow" cx="160" cy="44" r="10" fill="#FFE69A" opacity="0.45" />
+                <line x1="160" y1="50" x2="160" y2="54" stroke="#7D5B65" stroke-width="2" stroke-linecap="round" />
+                <circle class="smoke-puff smoke-1" cx="160" cy="44" r="4.5" fill="#E8D7DF" />
+                <circle class="smoke-puff smoke-2" cx="163" cy="38" r="6" fill="#F2E5EB" />
+                <circle class="flame-glow" cx="160" cy="44" r="11" fill="#FFE69A" opacity="0.5" />
+                <path class="flame" d="M160 33 C166 41, 166 49, 160 51 C154 49, 154 41, 160 33 Z" fill="#FFB703" />
               </g>
-              <g class="candle" data-candle="3" tabindex="0" role="button" aria-label="Lilin 4">
+              <g class="candle" data-candle="3" style="--candle-delay: 240ms;">
                 <rect x="178" y="58" width="10" height="44" rx="4" fill="#FAD2E1" stroke="#E07A96" stroke-width="2" />
-                <path class="flame" d="M183 38 C189 46, 189 54, 183 56 C177 54, 177 46, 183 38 Z" fill="#FFB703" />
-                <circle class="flame-glow" cx="183" cy="48" r="10" fill="#FFE69A" opacity="0.45" />
+                <line x1="183" y1="54" x2="183" y2="58" stroke="#7D5B65" stroke-width="2" stroke-linecap="round" />
+                <circle class="smoke-puff smoke-1" cx="183" cy="48" r="4.5" fill="#E8D7DF" />
+                <circle class="smoke-puff smoke-2" cx="186" cy="42" r="6" fill="#F2E5EB" />
+                <circle class="flame-glow" cx="183" cy="48" r="11" fill="#FFE69A" opacity="0.5" />
+                <path class="flame" d="M183 37 C189 45, 189 53, 183 55 C177 53, 177 45, 183 37 Z" fill="#FFB703" />
               </g>
-              <g class="candle" data-candle="4" tabindex="0" role="button" aria-label="Lilin 5">
+              <g class="candle" data-candle="4" style="--candle-delay: 320ms;">
                 <rect x="200" y="64" width="10" height="38" rx="4" fill="#FFF5F7" stroke="#E07A96" stroke-width="2" />
-                <path class="flame" d="M205 44 C211 52, 211 60, 205 62 C199 60, 199 52, 205 44 Z" fill="#FFB703" />
-                <circle class="flame-glow" cx="205" cy="54" r="10" fill="#FFE69A" opacity="0.45" />
+                <line x1="205" y1="60" x2="205" y2="64" stroke="#7D5B65" stroke-width="2" stroke-linecap="round" />
+                <circle class="smoke-puff smoke-1" cx="205" cy="54" r="4.5" fill="#E8D7DF" />
+                <circle class="smoke-puff smoke-2" cx="208" cy="48" r="6" fill="#F2E5EB" />
+                <circle class="flame-glow" cx="205" cy="54" r="11" fill="#FFE69A" opacity="0.5" />
+                <path class="flame" d="M205 43 C211 51, 211 59, 205 61 C199 59, 199 51, 205 43 Z" fill="#FFB703" />
               </g>
             </svg>
           </div>
 
+          <p id="cake-tap-hint" class="cake-tap-hint hidden" aria-live="polite">
+            ✨ Ketuk kuenya untuk menyalakan lilin kembali
+          </p>
+
           <div class="cake-controls">
-            <button id="blow-candles-btn" class="btn btn-primary" type="button">
-              Blow the Candles / Tiup Lilin 🌬️
+            <button id="voice-blow-btn" class="btn btn-primary voice-btn" type="button" aria-pressed="false">
+              <span class="voice-icon" aria-hidden="true">🎙️</span>
+              <span id="voice-blow-label">Tekan / Tahan &amp; Tiup Lilin</span>
             </button>
-            <button id="relight-candles-btn" class="btn btn-soft hidden" type="button">
-              Nyalakan Lilin Lagi ✨
+
+            <div id="db-meter-wrap" class="db-meter-wrap hidden" aria-live="polite">
+              <div class="db-meter-track">
+                <div id="db-meter-fill" class="db-meter-fill"></div>
+                <div id="db-target-marker" class="db-target-marker" title="Target Tiupan"></div>
+              </div>
+              <p class="db-readout" id="db-readout">Mendengarkan... 0 dB / Target 72 dB</p>
+            </div>
+
+            <p id="voice-status" class="voice-status hidden" aria-live="polite"></p>
+            <button id="voice-fallback-btn" class="btn-link hidden" type="button">
+              Mikrofon tidak aktif? Tiup manual di sini ✨
             </button>
           </div>
 

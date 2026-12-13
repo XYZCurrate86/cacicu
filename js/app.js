@@ -415,60 +415,289 @@
   }
 
   /* ------------------------------------------------------------------------
-   * 7. Kue Ulang Tahun Interaktif (Tiup Lilin)
+   * 7. Kue Ulang Tahun Interaktif (Sensor Tiupan Suara / Desibel + Tap Kue)
    * ------------------------------------------------------------------------ */
   function initBirthdayCake() {
     const candles = Array.from(document.querySelectorAll(".candle"));
-    const blowBtn = $("blow-candles-btn");
-    const relightBtn = $("relight-candles-btn");
+    const cakeTarget = $("cake-tap-target");
+    const tapHint = $("cake-tap-hint");
+    const voiceBtn = $("voice-blow-btn");
+    const voiceLabel = $("voice-blow-label");
+    const meterWrap = $("db-meter-wrap");
+    const meterFill = $("db-meter-fill");
+    const targetMarker = $("db-target-marker");
+    const dbReadout = $("db-readout");
+    const voiceStatus = $("voice-status");
+    const fallbackBtn = $("voice-fallback-btn");
     const surpriseBox = $("cake-surprise");
 
-    function checkAllBlown(celebrate = true) {
-      const allBlown = candles.every((c) => c.classList.contains("blown"));
-      if (allBlown) {
-        surpriseBox.classList.remove("hidden");
-        blowBtn.classList.add("hidden");
-        relightBtn.classList.remove("hidden");
-        localStorage.setItem(STORAGE_KEYS.candlesBlown, "1");
-        if (celebrate) {
-          launchConfetti(110);
+    const thresholdDb = Number(cfg.cake.blowThresholdDb) || 72;
+    const minDb = 25;
+    const maxDb = 100;
+    const targetPct = Math.min(95, Math.max(10, ((thresholdDb - minDb) / (maxDb - minDb)) * 100));
+    targetMarker.style.left = `${targetPct}%`;
+
+    let isListening = false;
+    let isBlown = false;
+    let micStream = null;
+    let micAudioCtx = null;
+    let analyser = null;
+    let rafId = null;
+    let listenStartedAt = 0;
+    let pressStartAt = 0;
+    let aboveThresholdSince = 0;
+    let pointerDownActive = false;
+
+    function setWindyState(active) {
+      candles.forEach((c) => {
+        if (!c.classList.contains("blown")) {
+          c.classList.toggle("windy", active);
         }
+      });
+    }
+
+    function stopListening() {
+      isListening = false;
+      pointerDownActive = false;
+      aboveThresholdSince = 0;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (micStream) {
+        micStream.getTracks().forEach((t) => t.stop());
+        micStream = null;
+      }
+      if (micAudioCtx) {
+        micAudioCtx.close().catch(() => {});
+        micAudioCtx = null;
+      }
+      analyser = null;
+      setWindyState(false);
+
+      voiceBtn.classList.remove("is-listening");
+      voiceBtn.setAttribute("aria-pressed", "false");
+      voiceLabel.textContent = "Tekan / Tahan & Tiup Lilin";
+      meterWrap.classList.add("hidden");
+      meterFill.style.width = "0%";
+    }
+
+    function blowOutCandles(celebrate = true) {
+      if (isBlown) return;
+      isBlown = true;
+      stopListening();
+
+      candles.forEach((c, idx) => {
+        c.classList.remove("relighting", "windy");
+        if (celebrate) {
+          setTimeout(() => c.classList.add("blown"), idx * 70);
+        } else {
+          c.classList.add("blown");
+        }
+      });
+
+      cakeTarget.classList.add("is-blown");
+      tapHint.classList.remove("hidden");
+      voiceBtn.classList.add("hidden");
+      fallbackBtn.classList.add("hidden");
+      voiceStatus.classList.add("hidden");
+      surpriseBox.classList.remove("hidden");
+      localStorage.setItem(STORAGE_KEYS.candlesBlown, "1");
+
+      if (celebrate) {
+        launchConfetti(115);
       }
     }
 
-    candles.forEach((candle) => {
-      const blowSingle = () => {
-        if (!candle.classList.contains("blown")) {
-          candle.classList.add("blown");
-          checkAllBlown(true);
-        }
-      };
-      candle.addEventListener("click", blowSingle);
-      candle.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          blowSingle();
-        }
+    function relightCandles() {
+      if (!isBlown) return;
+      isBlown = false;
+      stopListening();
+
+      candles.forEach((c) => {
+        c.classList.remove("blown", "windy");
+        c.classList.add("relighting");
       });
-    });
 
-    blowBtn.addEventListener("click", () => {
-      candles.forEach((c) => c.classList.add("blown"));
-      checkAllBlown(true);
-    });
+      setTimeout(() => {
+        candles.forEach((c) => c.classList.remove("relighting"));
+      }, 950);
 
-    relightBtn.addEventListener("click", () => {
-      candles.forEach((c) => c.classList.remove("blown"));
+      cakeTarget.classList.remove("is-blown");
+      tapHint.classList.add("hidden");
       surpriseBox.classList.add("hidden");
-      blowBtn.classList.remove("hidden");
-      relightBtn.classList.add("hidden");
+      voiceBtn.classList.remove("hidden");
       localStorage.removeItem(STORAGE_KEYS.candlesBlown);
+    }
+
+    function monitorDecibels() {
+      if (!isListening || !analyser) return;
+
+      const bufLen = analyser.fftSize;
+      let sumSquares = 0;
+      if (typeof analyser.getFloatTimeDomainData === "function") {
+        const floatData = new Float32Array(bufLen);
+        analyser.getFloatTimeDomainData(floatData);
+        for (let i = 0; i < bufLen; i += 1) {
+          sumSquares += floatData[i] * floatData[i];
+        }
+      } else {
+        const byteData = new Uint8Array(bufLen);
+        analyser.getByteTimeDomainData(byteData);
+        for (let i = 0; i < bufLen; i += 1) {
+          const norm = (byteData[i] - 128) / 128;
+          sumSquares += norm * norm;
+        }
+      }
+
+      const rms = Math.sqrt(sumSquares / bufLen);
+      const dbFs = 20 * Math.log10(Math.max(rms, 1e-5));
+      const displayDb = Math.round(Math.max(minDb, Math.min(maxDb, dbFs + 96)));
+      const pct = Math.min(100, Math.max(0, ((displayDb - minDb) / (maxDb - minDb)) * 100));
+
+      meterFill.style.width = `${pct}%`;
+      dbReadout.textContent = `Tiup sekarang... ${displayDb} dB / Target ${thresholdDb} dB`;
+
+      const now = performance.now();
+      const warmedUp = now - listenStartedAt > 350;
+      setWindyState(warmedUp && displayDb >= thresholdDb - 10);
+
+      if (warmedUp && displayDb >= thresholdDb) {
+        if (!aboveThresholdSince) aboveThresholdSince = now;
+        if (now - aboveThresholdSince >= 140 || displayDb >= thresholdDb + 8) {
+          blowOutCandles(true);
+          return;
+        }
+      } else {
+        aboveThresholdSince = 0;
+      }
+
+      rafId = requestAnimationFrame(monitorDecibels);
+    }
+
+    async function startListening() {
+      if (isListening || isBlown) return;
+      voiceStatus.classList.add("hidden");
+      fallbackBtn.classList.add("hidden");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        voiceStatus.textContent = "Browser ini tidak mendukung akses mikrofon.";
+        voiceStatus.classList.remove("hidden");
+        fallbackBtn.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        voiceLabel.textContent = "Menghubungkan mic...";
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: false,
+            noiseSuppression: false,
+            autoGainControl: false,
+          },
+        });
+
+        // Jika tombol sudah dilepas saat dialog izin atau hold singkat selesai
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        micAudioCtx = new AudioContextClass();
+        if (micAudioCtx.state === "suspended") {
+          await micAudioCtx.resume();
+        }
+
+        const source = micAudioCtx.createMediaStreamSource(micStream);
+        analyser = micAudioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.35;
+        source.connect(analyser);
+
+        isListening = true;
+        listenStartedAt = performance.now();
+        voiceBtn.classList.add("is-listening");
+        voiceBtn.setAttribute("aria-pressed", "true");
+        voiceLabel.textContent = "Mendengarkan... Tiup! 🌬️";
+        meterWrap.classList.remove("hidden");
+        monitorDecibels();
+      } catch (err) {
+        stopListening();
+        voiceStatus.textContent =
+          "Izin mikrofon belum diberikan atau mic tidak tersedia. Izinkan mic di Safari atau pakai tiup manual di bawah.";
+        voiceStatus.classList.remove("hidden");
+        fallbackBtn.classList.remove("hidden");
+      }
+    }
+
+    let usedPointer = false;
+
+    // Mendukung tap singkat (tetap aktif sampai padam / tap lagi) DAN tahan-lepas (hold)
+    voiceBtn.addEventListener("pointerdown", () => {
+      if (isBlown) return;
+      usedPointer = true;
+      pointerDownActive = true;
+      pressStartAt = Date.now();
+      if (!isListening) {
+        startListening();
+      } else {
+        // Tap kedua kali saat sedang mendengarkan -> berhenti
+        stopListening();
+        pointerDownActive = false;
+      }
+    });
+
+    voiceBtn.addEventListener("click", () => {
+      if (usedPointer) {
+        usedPointer = false;
+        return;
+      }
+      if (isBlown) return;
+      if (!isListening) startListening();
+      else stopListening();
+    });
+
+    const handlePointerRelease = () => {
+      if (!pointerDownActive) return;
+      pointerDownActive = false;
+      const heldDuration = Date.now() - pressStartAt;
+      // Jika ditahan > 450ms setelah mic aktif, lepaskan tombol akan menghentikan rekam
+      if (heldDuration > 450 && isListening && performance.now() - listenStartedAt > 400) {
+        stopListening();
+      }
+    };
+
+    window.addEventListener("pointerup", handlePointerRelease);
+    window.addEventListener("pointercancel", handlePointerRelease);
+
+    // Akses keyboard (Enter/Space) pada tombol voice
+    voiceBtn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (isListening) stopListening();
+        else startListening();
+      }
+    });
+
+    // Fallback manual jika mic ditolak
+    fallbackBtn.addEventListener("click", () => blowOutCandles(true));
+
+    // Tekan kue untuk menyalakan lilin kembali
+    cakeTarget.addEventListener("click", () => {
+      if (isBlown) {
+        relightCandles();
+      } else if (!isListening) {
+        voiceStatus.textContent = "Tekan tombol mikrofon di bawah lalu tiup ke arah HP ya 🎙️";
+        voiceStatus.classList.remove("hidden");
+      }
+    });
+
+    cakeTarget.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (isBlown) relightCandles();
+      }
     });
 
     // Pulihkan state lilin jika pernah ditiup sebelumnya
     if (localStorage.getItem(STORAGE_KEYS.candlesBlown) === "1") {
-      candles.forEach((c) => c.classList.add("blown"));
-      checkAllBlown(false);
+      blowOutCandles(false);
     }
   }
 

@@ -109,11 +109,12 @@ window.BIRTHDAY_CONFIG = {
     },
   ],
 
-  // 5. Kue Ulang Tahun Interaktif
+  // 5. Kue Ulang Tahun Interaktif (Sensor Tiupan Suara / Desibel)
   cake: {
     title: "Make a Birthday Wish",
     subtitle:
-      "Klik lilinnya satu per satu atau tekan tombol di bawah untuk meniup semua lilin & buka kejutan!",
+      "Tekan atau tahan tombol mikrofon lalu tiup ke arah HP hingga menyentuh target desibel! Untuk menyalakan lilin lagi, cukup tekan kuenya.",
+    blowThresholdDb: 72, // Target desibel (skala 25-100 dB) untuk memadamkan lilin
     surpriseTitle: "Happy Birthday, Asa! 🎀",
     surpriseMessage:
       "Semoga di umur yang baru ini, langkahmu selalu dimudahkan, hatimu selalu dijaga, dan semua impian kecil maupun besarmu pelan-pelan jadi nyata. You deserve the softest happiness in the world.",
