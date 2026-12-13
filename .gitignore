@@ -1,0 +1,18 @@
+# Dependencies (website memakai Firebase SDK via CDN, tidak butuh node_modules)
+node_modules/
+
+# Firebase CLI & logs
+.firebase/
+*-debug.log
+*.log
+
+# Environment / secret files jika suatu saat ada
+.env
+.env.*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
