@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0F3"/>
+      <stop offset="55%" stop-color="#FDE2E4"/>
+      <stop offset="100%" stop-color="#FAD2E1"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg2)"/>
+  <!-- Gingham table hint -->
+  <rect x="0" y="320" width="400" height="180" fill="#F8C8DC" opacity="0.45"/>
+  <rect x="0" y="320" width="400" height="12" fill="#FFF5F7" opacity="0.7"/>
+  <!-- Two pastel coffee cups -->
+  <g transform="translate(88, 215)">
+    <path d="M12 36 Q12 95 52 95 Q92 95 92 36 Z" fill="#FFF8FA" stroke="#E295A8" stroke-width="3"/>
+    <path d="M92 46 Q112 46 112 62 Q112 78 90 78" fill="none" stroke="#E295A8" stroke-width="3"/>
+    <ellipse cx="52" cy="36" rx="40" ry="10" fill="#F4ACB7"/>
+    <path d="M40 16 Q34 4 44 -6" fill="none" stroke="#D4748B" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+    <path d="M58 14 Q52 2 62 -8" fill="none" stroke="#D4748B" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  <g transform="translate(205, 228)">
+    <path d="M12 32 Q12 85 48 85 Q84 85 84 32 Z" fill="#FFE5EC" stroke="#D4748B" stroke-width="3"/>
+    <path d="M84 42 Q102 42 102 56 Q102 70 82 70" fill="none" stroke="#D4748B" stroke-width="3"/>
+    <ellipse cx="48" cy="32" rx="36" ry="9" fill="#E899AE"/>
+    <path d="M42 10 Q38 0 46 -10" fill="none" stroke="#D4748B" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  <!-- Little heart between cups -->
+  <path d="M200 178 C200 168, 184 166, 184 179 C184 191, 200 200, 200 200 C200 200, 216 191, 216 179 C216 166, 200 168, 200 178 Z" fill="#E07A96"/>
+  <!-- Sweet pastry -->
+  <ellipse cx="200" cy="340" rx="68" ry="16" fill="#FFF9FB" stroke="#E5A4B4" stroke-width="2"/>
+  <circle cx="200" cy="328" r="18" fill="#FFB3C6"/>
+  <circle cx="200" cy="310" r="6" fill="#D45D79"/>
+  <text x="200" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#8C4A5E" letter-spacing="2">COFFEE DATE #2</text>
+  <text x="200" y="452" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#A66378">Ganti dengan foto jalan bareng</text>
+</svg>

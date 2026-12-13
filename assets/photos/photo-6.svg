@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg6" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE5EC"/>
+      <stop offset="60%" stop-color="#FAD2E1"/>
+      <stop offset="100%" stop-color="#FFEFEF"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg6)"/>
+  <!-- Crescent moon & stars -->
+  <path d="M235 120 A65 65 0 1 0 265 235 A52 52 0 1 1 235 120 Z" fill="#FFF9FB"/>
+  <path d="M122 140 L127 153 L140 158 L127 163 L122 176 L117 163 L104 158 L117 153 Z" fill="#FFF9FB"/>
+  <path d="M295 155 L299 164 L308 168 L299 172 L295 181 L291 172 L282 168 L291 164 Z" fill="#FFF9FB"/>
+  <circle cx="150" cy="108" r="4" fill="#FFF9FB"/>
+  <circle cx="278" cy="272" r="5" fill="#FFF9FB"/>
+  <!-- "28 DEC" badge -->
+  <rect x="128" y="295" width="144" height="44" rx="22" fill="#FFF8FA" stroke="#E07A96" stroke-width="2.5"/>
+  <text x="200" y="323" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#B85D75" font-weight="bold">28 DECEMBER</text>
+  <text x="200" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#8C4A5E" letter-spacing="2">SPECIAL NIGHT #6</text>
+  <text x="200" y="452" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#A66378">Ganti dengan foto terbaik kalian</text>
+</svg>

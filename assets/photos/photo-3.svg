@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE1E4"/>
+      <stop offset="50%" stop-color="#F8D5EA"/>
+      <stop offset="100%" stop-color="#EADCF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg3)"/>
+  <!-- Blossom bouquet -->
+  <g transform="translate(200, 230)">
+    <path d="M-38 35 L0 135 L38 35 Z" fill="#FFF4F6" stroke="#DF99AD" stroke-width="3"/>
+    <path d="M-24 68 Q0 82 24 68" fill="none" stroke="#E07A96" stroke-width="5" stroke-linecap="round"/>
+    <!-- Flowers -->
+    <g fill="#FFB3C6" stroke="#FFF9FB" stroke-width="2">
+      <circle cx="-36" cy="-12" r="24"/>
+      <circle cx="36" cy="-8" r="24"/>
+      <circle cx="0" cy="-38" r="28"/>
+      <circle cx="-18" cy="18" r="22"/>
+      <circle cx="22" cy="18" r="22"/>
+    </g>
+    <g fill="#FFCCD5">
+      <circle cx="0" cy="-4" r="24"/>
+    </g>
+    <g fill="#FFF5D6">
+      <circle cx="-36" cy="-12" r="7"/>
+      <circle cx="36" cy="-8" r="7"/>
+      <circle cx="0" cy="-38" r="8"/>
+      <circle cx="0" cy="-4" r="8"/>
+      <circle cx="-18" cy="18" r="6"/>
+      <circle cx="22" cy="18" r="6"/>
+    </g>
+  </g>
+  <!-- Floating dots -->
+  <g fill="#FFF9FB" opacity="0.8">
+    <circle cx="70" cy="90" r="6"/>
+    <circle cx="325" cy="110" r="8"/>
+    <circle cx="92" cy="310" r="5"/>
+    <circle cx="310" cy="295" r="6"/>
+  </g>
+  <text x="200" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#8C4A5E" letter-spacing="2">BLOSSOM BLOOM #3</text>
+  <text x="200" y="452" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#A66378">Ganti dengan foto senyum manisnya</text>
+</svg>

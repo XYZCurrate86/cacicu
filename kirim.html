@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kirim Ucapan &amp; Foto untuk Asa 🎀</title>
+  <meta name="description" content="Kirimkan foto kenangan dan ucapan ulang tahun manis untuk Asa Ahadiyatul Khumaira — 28 December." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="kirim-page">
+  <div id="petals-layer" aria-hidden="true"></div>
+
+  <main class="kirim-wrapper">
+    <section class="kirim-card" aria-labelledby="kirim-heading">
+      <div class="kirim-header">
+        <span class="section-tag">Secret Birthday Surprise • 28 Dec</span>
+        <h1 class="kirim-title" id="kirim-heading">Send a Sweet Note &amp; Photo for Asa 🎀</h1>
+        <p class="kirim-desc" id="kirim-desc">
+          Yuk ikutan bikin kejutan ulang tahun untuk <strong id="kirim-recipient-name">Asa Ahadiyatul Khumaira</strong>! Ucapan &amp; fotomu akan masuk ke dalam <em>Jar of Sweet Notes</em> spesial untuknya.
+        </p>
+      </div>
+
+      <!-- Form Kirim Ucapan & Foto -->
+      <form id="friend-wish-form" class="kirim-form" novalidate>
+        <div class="form-group">
+          <label for="friend-name">Nama Kamu <span class="req">*</span></label>
+          <input
+            id="friend-name"
+            name="senderName"
+            type="text"
+            maxlength="60"
+            required
+            autocomplete="name"
+            placeholder="Contoh: Rara"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="friend-relation">Kenal Asa dari mana? <span class="opt">(Opsional)</span></label>
+          <input
+            id="friend-relation"
+            name="relation"
+            type="text"
+            maxlength="50"
+            placeholder="Contoh: Sahabat SMA / Teman Kuliah / Sepupu"
+          />
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="friend-message">Ucapan &amp; Doa untuk Asa <span class="req">*</span></label>
+            <span class="char-count" id="message-char-count">0 / 500</span>
+          </div>
+          <textarea
+            id="friend-message"
+            name="message"
+            rows="4"
+            maxlength="500"
+            required
+            placeholder="Tulis ucapan manis, doa, atau pesan lucu buat Asa..."
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="friend-photo">Upload Foto Bareng Asa / Foto Kenangan <span class="opt">(Opsional)</span></label>
+          <div class="upload-box" id="upload-box">
+            <input
+              id="friend-photo"
+              name="photo"
+              type="file"
+              accept="image/*"
+              class="file-input-hidden"
+            />
+            <label for="friend-photo" class="upload-trigger">
+              <span class="upload-icon" aria-hidden="true">📸</span>
+              <span class="upload-text">Pilih Foto dari Galeri / Kamera</span>
+              <span class="upload-sub">Otomatis dikompres agar ringan di iPhone</span>
+            </label>
+
+            <div id="photo-preview-wrap" class="photo-preview-wrap hidden">
+              <img id="photo-preview-img" src="" alt="Preview foto untuk Asa" />
+              <div class="photo-preview-info">
+                <span id="photo-size-info">Siap dikirim</span>
+                <button id="remove-photo-btn" type="button" class="btn-link">Hapus foto ✕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group hidden" id="caption-group">
+          <label for="photo-caption">Caption Singkat Foto <span class="opt">(Opsional)</span></label>
+          <input
+            id="photo-caption"
+            name="photoCaption"
+            type="text"
+            maxlength="100"
+            placeholder="Contoh: Waktu kita main ke pantai bareng!"
+          />
+        </div>
+
+        <p id="form-feedback" class="form-feedback hidden" role="alert"></p>
+
+        <button id="submit-wish-btn" class="btn btn-primary btn-full" type="submit">
+          Kirim ke Toples Asa 💌
+        </button>
+      </form>
+
+      <!-- Tampilan Sukses Setelah Terkirim -->
+      <div id="kirim-success" class="kirim-success hidden" aria-live="polite">
+        <div class="success-icon" aria-hidden="true">🌸</div>
+        <h2>Yeay, Terkirim!</h2>
+        <p>
+          Terima kasih banyak sudah berbagi foto &amp; doa manis untuk <strong>Asa Ahadiyatul Khumaira</strong>. Catatanmu akan masuk ke <em>Jar of Sweet Notes</em> setelah disetujui oleh pembuat kejutan 🎀
+        </p>
+        <button id="send-another-btn" class="btn btn-soft" type="button">
+          Kirim Ucapan Lainnya ✨
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Pastel Birthday Keepsake • Made for Asa Ahadiyatul Khumaira (28 December)</p>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script type="module" src="./js/kirim.js"></script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday, Asa Ahadiyatul Khumaira 🎀</title>
+  <meta name="description" content="A pastel pink birthday scrapbook & keepsake made for Asa Ahadiyatul Khumaira — 28 December." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎀</text></svg>" />
+
+  <!-- Google Fonts: Serif elegan, Sans bersih, dan tulisan tangan polaroid -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Kanvas Konfeti & Kelopak Bunga -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="petals-layer" aria-hidden="true"></div>
+
+  <!-- Amplop Pembuka (Wax-Seal Gate) -->
+  <div id="envelope-gate" class="envelope-gate" role="dialog" aria-modal="true" aria-labelledby="envelope-title">
+    <div class="envelope-card">
+      <div class="envelope-visual" id="envelope-visual">
+        <div class="envelope-flap"></div>
+        <div class="envelope-pocket">
+          <div class="envelope-letter-peek">
+            <span>28 Dec</span>
+          </div>
+        </div>
+        <button id="open-envelope-btn" class="wax-seal-btn" type="button" aria-label="Buka Amplop Kejutan">
+          <span class="wax-heart">❤</span>
+        </button>
+      </div>
+
+      <p class="envelope-to" id="envelope-to">For Asa Ahadiyatul Khumaira</p>
+      <h1 class="envelope-title" id="envelope-title">A Little Birthday Letter</h1>
+      <p class="envelope-subtitle" id="envelope-subtitle">Ketuk segel hati untuk membuka kejutan pastelmu</p>
+
+      <button id="open-envelope-cta" class="btn btn-primary" type="button">
+        Open Surprise ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- Header Sticky Minimalis -->
+  <header class="top-bar" id="top-bar">
+    <a href="#hero" class="brand-pill">
+      <span aria-hidden="true">🌸</span>
+      <span id="nav-brand-name">Asa's Keepsake</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Navigasi Scrapbook">
+      <a href="#gallery">Moments</a>
+      <a href="#cake-section">Wish Cake</a>
+      <a href="#jar-section">Sweet Notes</a>
+      <a href="#letter-section">Letter</a>
+    </nav>
+
+    <button id="music-toggle" class="music-btn" type="button" aria-pressed="false" title="Putar/Hentikan Musik Lembut">
+      <span class="music-icon" aria-hidden="true">🎵</span>
+      <span class="music-label" id="music-label">Play Music</span>
+    </button>
+  </header>
+
+  <!-- Konten Utama Scrapbook -->
+  <main id="main-content" class="main-content">
+    <!-- 1. HERO & COUNTDOWN 28 DESEMBER -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-card">
+        <span class="ribbon-badge" id="hero-badge">28 December • Pastel Keepsake</span>
+
+        <p class="hero-kicker">Happy Birthday Keepsake For</p>
+        <h1 class="hero-name" id="hero-name">Asa Ahadiyatul Khumaira</h1>
+        <p class="hero-subtitle" id="hero-subtitle"></p>
+
+        <!-- Countdown Dinamis ke 28 Desember (atau Mode Hari-H) -->
+        <div class="countdown-wrapper" id="countdown-wrapper">
+          <p class="countdown-label" id="countdown-label">Counting down to 28 December ✨</p>
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="time-pill">
+              <span class="time-num" id="cd-days">00</span>
+              <span class="time-unit">Days</span>
+            </div>
+            <div class="time-pill">
+              <span class="time-num" id="cd-hours">00</span>
+              <span class="time-unit">Hours</span>
+            </div>
+            <div class="time-pill">
+              <span class="time-num" id="cd-mins">00</span>
+              <span class="time-unit">Mins</span>
+            </div>
+            <div class="time-pill">
+              <span class="time-num" id="cd-secs">00</span>
+              <span class="time-unit">Secs</span>
+            </div>
+          </div>
+          <div class="birthday-today-banner hidden" id="birthday-today-banner">
+            🎉 Happy Birthday Today, <span id="today-nickname">Asa</span>! Selamat tanggal 28 Desember! 🎂
+          </div>
+        </div>
+
+        <!-- Counter Hari Bersama (Opsional via config.js) -->
+        <div class="together-pill hidden" id="together-pill">
+          <span aria-hidden="true">🌷</span>
+          <span id="together-text"></span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#gallery" class="btn btn-primary">Lihat Galeri Foto 📸</a>
+          <a href="#cake-section" class="btn btn-soft">Tiup Lilin 🎂</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GALERI POLAROID INTERAKTIF -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Little Polaroids</span>
+          <h2 class="section-title">Frames of You &amp; Our Moments</h2>
+          <p class="section-desc">
+            Klik foto mana saja untuk membaca cerita di baliknya. (Sementara masih memakai ilustrasi dummy pastel yang bisa diganti kapan saja.)
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter Kategori Foto">
+          <button class="filter-btn active" type="button" data-filter="all">All Moments</button>
+          <button class="filter-btn" type="button" data-filter="favorit">Favorit</button>
+          <button class="filter-btn" type="button" data-filter="momen">Momen</button>
+          <button class="filter-btn" type="button" data-filter="candid">Candid</button>
+        </div>
+
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. KUE ULANG TAHUN INTERAKTIF -->
+    <section id="cake-section" class="section">
+      <div class="container">
+        <div class="cake-card">
+          <span class="section-tag">Make a Wish</span>
+          <h2 class="section-title" id="cake-title">Make a Birthday Wish</h2>
+          <p class="section-desc" id="cake-subtitle"></p>
+
+          <div class="cake-stage">
+            <svg class="pastel-cake-svg" viewBox="0 0 320 260" role="img" aria-label="Kue Ulang Tahun Pastel dengan 5 Lilin">
+              <!-- Piring kue -->
+              <ellipse cx="160" cy="232" rx="126" ry="18" fill="#FFF9FB" stroke="#E8B4C4" stroke-width="3" />
+              <!-- Layer bawah -->
+              <rect x="64" y="156" width="192" height="72" rx="18" fill="#FDE2E4" stroke="#E598AE" stroke-width="3" />
+              <path d="M64 176 Q88 194 112 176 T160 176 T208 176 T256 176 L256 158 Q256 156 250 156 L70 156 Q64 156 64 158 Z" fill="#FFF7F9" />
+              <!-- Layer atas -->
+              <rect x="92" y="102" width="136" height="58" rx="15" fill="#FFB3C6" stroke="#E07A96" stroke-width="3" />
+              <path d="M92 120 Q114 136 137 120 T182 120 T228 120 L228 104 Q228 102 222 102 L98 102 Q92 102 92 104 Z" fill="#FFF9FB" />
+              <!-- Hiasan strawberry/sprinkles -->
+              <circle cx="120" cy="140" r="4" fill="#FFF9FB" />
+              <circle cx="160" cy="144" r="4" fill="#FFF5D6" />
+              <circle cx="200" cy="138" r="4" fill="#FFF9FB" />
+              <circle cx="105" cy="204" r="5" fill="#FF8FAB" />
+              <circle cx="160" cy="208" r="5" fill="#FFF9FB" />
+              <circle cx="215" cy="204" r="5" fill="#FF8FAB" />
+
+              <!-- 5 Lilin Interaktif -->
+              <g class="candle" data-candle="0" tabindex="0" role="button" aria-label="Lilin 1">
+                <rect x="110" y="64" width="10" height="38" rx="4" fill="#FFF5F7" stroke="#E07A96" stroke-width="2" />
+                <path class="flame" d="M115 44 C121 52, 121 60, 115 62 C109 60, 109 52, 115 44 Z" fill="#FFB703" />
+                <circle class="flame-glow" cx="115" cy="54" r="10" fill="#FFE69A" opacity="0.45" />
+              </g>
+              <g class="candle" data-candle="1" tabindex="0" role="button" aria-label="Lilin 2">
+                <rect x="132" y="58" width="10" height="44" rx="4" fill="#FAD2E1" stroke="#E07A96" stroke-width="2" />
+                <path class="flame" d="M137 38 C143 46, 143 54, 137 56 C131 54, 131 46, 137 38 Z" fill="#FFB703" />
+                <circle class="flame-glow" cx="137" cy="48" r="10" fill="#FFE69A" opacity="0.45" />
+              </g>
+              <g class="candle" data-candle="2" tabindex="0" role="button" aria-label="Lilin 3">
+                <rect x="155" y="54" width="10" height="48" rx="4" fill="#FFF5F7" stroke="#D4748B" stroke-width="2" />
+                <path class="flame" d="M160 34 C166 42, 166 50, 160 52 C154 50, 154 42, 160 34 Z" fill="#FFB703" />
+                <circle class="flame-glow" cx="160" cy="44" r="10" fill="#FFE69A" opacity="0.45" />
+              </g>
+              <g class="candle" data-candle="3" tabindex="0" role="button" aria-label="Lilin 4">
+                <rect x="178" y="58" width="10" height="44" rx="4" fill="#FAD2E1" stroke="#E07A96" stroke-width="2" />
+                <path class="flame" d="M183 38 C189 46, 189 54, 183 56 C177 54, 177 46, 183 38 Z" fill="#FFB703" />
+                <circle class="flame-glow" cx="183" cy="48" r="10" fill="#FFE69A" opacity="0.45" />
+              </g>
+              <g class="candle" data-candle="4" tabindex="0" role="button" aria-label="Lilin 5">
+                <rect x="200" y="64" width="10" height="38" rx="4" fill="#FFF5F7" stroke="#E07A96" stroke-width="2" />
+                <path class="flame" d="M205 44 C211 52, 211 60, 205 62 C199 60, 199 52, 205 44 Z" fill="#FFB703" />
+                <circle class="flame-glow" cx="205" cy="54" r="10" fill="#FFE69A" opacity="0.45" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="cake-controls">
+            <button id="blow-candles-btn" class="btn btn-primary" type="button">
+              Blow the Candles / Tiup Lilin 🌬️
+            </button>
+            <button id="relight-candles-btn" class="btn btn-soft hidden" type="button">
+              Nyalakan Lilin Lagi ✨
+            </button>
+          </div>
+
+          <div id="cake-surprise" class="cake-surprise hidden" aria-live="polite">
+            <h3 id="cake-surprise-title"></h3>
+            <p id="cake-surprise-message"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TOPLES CATATAN MANIS (JAR OF SWEET NOTES) -->
+    <section id="jar-section" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Jar of Sweet Notes</span>
+          <h2 class="section-title">Little Reasons You Are Adored</h2>
+          <p class="section-desc">
+            Klik toples pastel di bawah untuk menarik satu catatan kecil random tentang kenapa kamu begitu berarti.
+          </p>
+        </div>
+
+        <div class="jar-layout">
+          <button id="sweet-jar-btn" class="sweet-jar" type="button" aria-label="Ambil satu catatan manis dari toples">
+            <div class="jar-lid"></div>
+            <div class="jar-neck"></div>
+            <div class="jar-body">
+              <span class="jar-tag">For Asa ♡</span>
+              <div class="jar-hearts" aria-hidden="true">
+                <span>💗</span><span>🌸</span><span>💌</span><span>✨</span><span>🌷</span>
+              </div>
+            </div>
+            <span class="jar-hint">Tap to draw a note ✨</span>
+          </button>
+
+          <div class="jar-note-panel">
+            <div class="jar-filter-row hidden" id="jar-filter-row">
+              <button class="jar-filter-btn active" type="button" data-jar-filter="all">
+                Semua Catatan
+              </button>
+              <button class="jar-filter-btn" type="button" data-jar-filter="friends">
+                Dari Teman-Teman (<span id="friend-notes-count">0</span>) 💌
+              </button>
+            </div>
+
+            <div class="note-card" id="drawn-note-card" aria-live="polite">
+              <span class="note-tape" aria-hidden="true"></span>
+              <div class="note-meta-row">
+                <p class="note-index" id="note-counter">0 / 0 notes opened</p>
+                <span class="note-sender-badge hidden" id="note-sender-badge"></span>
+              </div>
+
+              <button
+                type="button"
+                id="note-photo-btn"
+                class="note-photo-polaroid hidden"
+                aria-label="Perbesar foto dari teman"
+              >
+                <img id="note-photo-img" src="" alt="" />
+                <span id="note-photo-caption" class="note-photo-caption"></span>
+              </button>
+
+              <p class="note-text" id="note-text">
+                Klik toples di samping untuk mengambil catatan manis pertamamu!
+              </p>
+            </div>
+            <button id="reset-jar-btn" class="btn-link hidden" type="button">
+              Acak ulang semua catatan ↻
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SURAT CINTA & WISH BOX -->
+    <section id="letter-section" class="section">
+      <div class="container letter-grid">
+        <article class="letter-paper">
+          <div class="paper-pin" aria-hidden="true">🎀</div>
+          <span class="section-tag">Birthday Letter</span>
+          <h2 class="letter-heading" id="letter-heading">Dear Asa Ahadiyatul Khumaira,</h2>
+          <div class="letter-body" id="letter-body"></div>
+          <div class="letter-signoff">
+            <p id="letter-signature"></p>
+            <strong id="letter-sender"></strong>
+          </div>
+        </article>
+
+        <aside class="wish-box">
+          <span class="section-tag">28 December Wish Box</span>
+          <h3>Drop Your Birthday Wish ✨</h3>
+          <p class="wish-desc">
+            Tulis harapan atau doa kamu di ulang tahun kali ini. Catatan tersimpan aman di browser ini dan bisa disalin untuk dikirim balik ke aku!
+          </p>
+          <textarea
+            id="wish-input"
+            rows="5"
+            placeholder="Tahun ini Asa berharap..."
+            aria-label="Tulis harapan ulang tahunmu"
+          ></textarea>
+          <div class="wish-actions">
+            <button id="save-wish-btn" class="btn btn-primary" type="button">Simpan Harapan 💌</button>
+            <button id="copy-wish-btn" class="btn btn-soft" type="button">Salin Teks 📋</button>
+          </div>
+          <p class="wish-status" id="wish-status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Made with 💗 in Pastel Pink for <strong id="footer-name">Asa Ahadiyatul Khumaira</strong> • 28 December
+    </p>
+  </footer>
+
+  <!-- Lightbox Modal Galeri -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Tutup foto">✕</button>
+      <div class="lightbox-polaroid">
+        <img id="lightbox-img" src="" alt="" />
+        <div class="lightbox-meta">
+          <span class="lightbox-date" id="lightbox-date"></span>
+          <h3 id="lightbox-caption"></h3>
+          <p id="lightbox-story"></p>
+        </div>
+      </div>
+      <div class="lightbox-nav">
+        <button id="lightbox-prev" class="btn btn-soft" type="button">← Sebelumnya</button>
+        <button id="lightbox-next" class="btn btn-soft" type="button">Selanjutnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

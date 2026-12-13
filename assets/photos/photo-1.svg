@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE5EC"/>
+      <stop offset="55%" stop-color="#FFC2D1"/>
+      <stop offset="100%" stop-color="#FFB3C6"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#FFF9FB" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFF9FB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg1)"/>
+  <circle cx="200" cy="200" r="155" fill="url(#glow1)"/>
+  <!-- Soft clouds -->
+  <g fill="#FFF7F9" opacity="0.72">
+    <ellipse cx="95" cy="120" rx="52" ry="22"/>
+    <ellipse cx="120" cy="112" rx="35" ry="24"/>
+    <ellipse cx="305" cy="155" rx="48" ry="20"/>
+    <ellipse cx="285" cy="147" rx="30" ry="22"/>
+  </g>
+  <!-- Silhouette portrait -->
+  <circle cx="200" cy="188" r="54" fill="#E899AE"/>
+  <path d="M142 184 C140 130, 260 130, 258 186 C262 220, 272 248, 254 268 C240 250, 224 236, 200 236 C176 236, 160 250, 146 268 C128 248, 138 220, 142 184 Z" fill="#C9748F"/>
+  <circle cx="200" cy="192" r="40" fill="#FDE2E4"/>
+  <path d="M158 184 C168 156, 232 156, 242 186 C228 174, 212 170, 200 176 C188 170, 172 174, 158 184 Z" fill="#C9748F"/>
+  <path d="M126 365 C132 292, 168 268, 200 268 C232 268, 268 292, 274 365 Z" fill="#F4ACB7"/>
+  <path d="M184 268 Q200 288 216 268" fill="none" stroke="#FFF5F7" stroke-width="4" stroke-linecap="round"/>
+  <!-- Sakura petals -->
+  <g fill="#FFF5F8" opacity="0.88">
+    <ellipse cx="88" cy="255" rx="9" ry="5" transform="rotate(-25 88 255)"/>
+    <ellipse cx="318" cy="275" rx="10" ry="5" transform="rotate(30 318 275)"/>
+    <ellipse cx="115" cy="360" rx="8" ry="4" transform="rotate(15 115 360)"/>
+    <ellipse cx="290" cy="390" rx="9" ry="5" transform="rotate(-35 290 390)"/>
+  </g>
+  <!-- Sparkles -->
+  <path d="M78 82 L82 92 L92 96 L82 100 L78 110 L74 100 L64 96 L74 92 Z" fill="#FFF9FB"/>
+  <path d="M324 88 L327 95 L334 98 L327 101 L324 108 L321 101 L314 98 L321 95 Z" fill="#FFF9FB"/>
+  <text x="200" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#8C4A5E" letter-spacing="2">PORTRAIT DUMMY #1</text>
+  <text x="200" y="452" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#A66378">Ganti dengan foto favorit Asa</text>
+</svg>

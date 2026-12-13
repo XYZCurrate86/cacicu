@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFDDE2"/>
+      <stop offset="50%" stop-color="#FFC6D0"/>
+      <stop offset="100%" stop-color="#FDE9EA"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg4)"/>
+  <!-- Sunset sun -->
+  <circle cx="200" cy="215" r="78" fill="#FFF3E6" opacity="0.9"/>
+  <!-- Soft pastel hills -->
+  <path d="M0 285 Q110 235 220 282 T400 272 L400 390 L0 390 Z" fill="#F4ACB7" opacity="0.75"/>
+  <path d="M0 315 Q140 275 265 312 T400 305 L400 390 L0 390 Z" fill="#E598AE" opacity="0.75"/>
+  <!-- Little birds -->
+  <path d="M120 130 Q128 122 135 130 Q142 122 150 130" fill="none" stroke="#9D5C70" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M250 105 Q256 98 262 105 Q268 98 274 105" fill="none" stroke="#9D5C70" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Sparkle stars -->
+  <circle cx="84" cy="88" r="3" fill="#FFF9FB"/>
+  <circle cx="318" cy="78" r="4" fill="#FFF9FB"/>
+  <circle cx="290" cy="148" r="2.5" fill="#FFF9FB"/>
+  <text x="200" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#8C4A5E" letter-spacing="2">GOLDEN HOUR #4</text>
+  <text x="200" y="452" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#A66378">Ganti dengan foto sunset/liburan</text>
+</svg>
