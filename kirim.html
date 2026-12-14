@@ -21,17 +21,44 @@
   <main class="kirim-wrapper">
     <section class="kirim-card" aria-labelledby="kirim-heading">
       <div class="kirim-header">
-        <span class="section-tag">Secret Birthday Surprise • 28 Dec</span>
+        <span class="section-tag">Secret Caca Birthday Surprise</span>
         <h1 class="kirim-title" id="kirim-heading">Send a Sweet Note &amp; Photo for Asa 🎀</h1>
         <p class="kirim-desc" id="kirim-desc">
-          Yuk ikutan bikin kejutan ulang tahun untuk <strong id="kirim-recipient-name">Asa Ahadiyatul Khumaira</strong>! Ucapan &amp; fotomu akan masuk ke dalam <em>Jar of Sweet Notes</em> spesial untuknya.
+          Memories are often created from moments spent together.<br>
+          Bagikan memori kalian bersama <strong id="kirim-recipient-name">Asa Ahadiyatul Khumaira</strong> disini.<br> Ucapan &amp; fotomu akan masuk ke dalam <em>Jar of Happiness</em> spesial untuknya.
         </p>
+      </div>
+
+      <!-- Countdown Menuju 28 Desember -->
+      <div class="countdown-wrapper" id="countdown-wrapper">
+        <p class="countdown-label" id="countdown-label">Counting down to 28 December ✨</p>
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="time-pill">
+            <span class="time-num" id="cd-days">00</span>
+            <span class="time-unit">Days</span>
+          </div>
+          <div class="time-pill">
+            <span class="time-num" id="cd-hours">00</span>
+            <span class="time-unit">Hours</span>
+          </div>
+          <div class="time-pill">
+            <span class="time-num" id="cd-mins">00</span>
+            <span class="time-unit">Mins</span>
+          </div>
+          <div class="time-pill">
+            <span class="time-num" id="cd-secs">00</span>
+            <span class="time-unit">Secs</span>
+          </div>
+        </div>
+        <div class="birthday-today-banner hidden" id="birthday-today-banner">
+          🎉 Happy Birthday Today, <span id="today-nickname">Asa</span>! Selamat tanggal 28 Desember! 🎂
+        </div>
       </div>
 
       <!-- Form Kirim Ucapan & Foto -->
       <form id="friend-wish-form" class="kirim-form" novalidate>
         <div class="form-group">
-          <label for="friend-name">Nama Kamu <span class="req">*</span></label>
+          <label for="friend-name">Nama<span class="req">*</span></label>
           <input
             id="friend-name"
             name="senderName"
@@ -39,24 +66,24 @@
             maxlength="60"
             required
             autocomplete="name"
-            placeholder="Contoh: Rara"
+            placeholder="Contoh: Richard"
           />
         </div>
 
         <div class="form-group">
-          <label for="friend-relation">Kenal Asa dari mana? <span class="opt">(Opsional)</span></label>
+          <label for="friend-relation">Kenal Caca dari mana? <span class="opt">(Opsional)</span></label>
           <input
             id="friend-relation"
             name="relation"
             type="text"
             maxlength="50"
-            placeholder="Contoh: Sahabat SMA / Teman Kuliah / Sepupu"
+            placeholder="Contoh: Temen SMA / Teman Kuliah / Temen Kerja"
           />
         </div>
 
         <div class="form-group">
           <div class="label-row">
-            <label for="friend-message">Ucapan &amp; Doa untuk Asa <span class="req">*</span></label>
+            <label for="friend-message">Ucapan &amp; Wish untuk Asa <span class="req">*</span></label>
             <span class="char-count" id="message-char-count">0 / 500</span>
           </div>
           <textarea
@@ -65,12 +92,12 @@
             rows="4"
             maxlength="500"
             required
-            placeholder="Tulis ucapan manis, doa, atau pesan lucu buat Asa..."
+            placeholder="Tulis ucapan manis, doa, atau pesan lucu buat caca..."
           ></textarea>
         </div>
 
         <div class="form-group">
-          <label for="friend-photo">Upload Foto Bareng Asa / Foto Kenangan <span class="opt">(Opsional)</span></label>
+          <label for="friend-photo">Upload Foto Bareng / Foto Komuk caca <span class="opt">(Opsional)</span></label>
           <div class="upload-box" id="upload-box">
             <input
               id="friend-photo"
@@ -82,7 +109,7 @@
             <label for="friend-photo" class="upload-trigger">
               <span class="upload-icon" aria-hidden="true">📸</span>
               <span class="upload-text">Pilih Foto dari Galeri / Kamera</span>
-              <span class="upload-sub">Otomatis dikompres agar ringan di iPhone</span>
+              
             </label>
 
             <div id="photo-preview-wrap" class="photo-preview-wrap hidden">
@@ -102,7 +129,7 @@
             name="photoCaption"
             type="text"
             maxlength="100"
-            placeholder="Contoh: Waktu kita main ke pantai bareng!"
+            placeholder="Contoh: Waktu kamu tinggal aku di parkirakan😭"
           />
         </div>
 
@@ -115,23 +142,24 @@
 
       <!-- Tampilan Sukses Setelah Terkirim -->
       <div id="kirim-success" class="kirim-success hidden" aria-live="polite">
-        <div class="success-icon" aria-hidden="true">🌸</div>
+        <div class="success-icon" aria-hidden="true">💞</div>
         <h2>Yeay, Terkirim!</h2>
         <p>
-          Terima kasih banyak sudah berbagi foto &amp; doa manis untuk <strong>Asa Ahadiyatul Khumaira</strong>. Catatanmu akan masuk ke <em>Jar of Sweet Notes</em> setelah disetujui oleh pembuat kejutan 🎀
+          Terima kasih banyak sudah berbagi Kenangan &amp; doa manis untuk <strong>Asa Ahadiyatul Khumaira</strong>. Catatanmu akan masuk ke <em>Jar of Happiness</em>
         </p>
         <button id="send-another-btn" class="btn btn-soft" type="button">
-          Kirim Ucapan Lainnya ✨
+          Kirim Ucapan Lagi ✨
         </button>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Pastel Birthday Keepsake • Made for Asa Ahadiyatul Khumaira (28 December)</p>
+    <p>Made with ❤️ for <strong>Cacacu</strong> by <strong>XYZCurrate</strong></p>
   </footer>
 
   <script src="./js/config.js"></script>
+  <script src="./js/countdown.js"></script>
   <script type="module" src="./js/kirim.js"></script>
 </body>
 </html>

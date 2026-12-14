@@ -19,7 +19,7 @@ window.BIRTHDAY_CONFIG = {
     nickname: "Asa",
     badgeText: "28 December • Pastel Keepsake",
     heroSubtitle:
-      "A tiny pastel corner made just for you — tempat menyimpan senyum, kenangan, dan doa terbaik di hari ulang tahunmu.",
+      "A tiny pastel corner yang berisi tempat semua senyuman, kenangan, dan wish terbaik dari orang-orang terdekat kamu made just for you di hari ulang tahunmu.",
   },
   sender: {
     name: "Your Favorite Person", // Ganti dengan namamu, misal: "Dari [Namamu]"
@@ -48,7 +48,7 @@ window.BIRTHDAY_CONFIG = {
   // category yang didukung: "favorit", "momen", "candid"
   photos: [
     {
-      src: "./assets/photos/photo-1.svg",
+      src: "./assets/photos/photo-1.JPG",
       caption: "My favorite view",
       story:
         "Placeholder #1 — Nanti ganti dengan foto Asa yang paling kamu suka. Senyum yang selalu bikin hari terasa lebih ringan.",
@@ -58,7 +58,7 @@ window.BIRTHDAY_CONFIG = {
       tilt: -2.2,
     },
     {
-      src: "./assets/photos/photo-2.svg",
+      src: "./assets/photos/IMG_1143.JPG",
       caption: "Sweet coffee & slow talks",
       story:
         "Placeholder #2 — Momen santai ngobrol berdua sambil minum sesuatu yang manis. Hal sederhana selalu terasa spesial kalau sama kamu.",
@@ -68,7 +68,7 @@ window.BIRTHDAY_CONFIG = {
       tilt: 1.8,
     },
     {
-      src: "./assets/photos/photo-3.svg",
+      src: "./assets/photos/photo-3.JPG",
       caption: "Softest bloom",
       story:
         "Placeholder #3 — Seperti warna pastel pink kesukaanmu, kehadiranmu selalu membawa hangat dan tenang.",
@@ -78,7 +78,7 @@ window.BIRTHDAY_CONFIG = {
       tilt: -1.4,
     },
     {
-      src: "./assets/photos/photo-4.svg",
+      src: "./assets/photos/photo-4.JPG",
       caption: "Chasing golden hour",
       story:
         "Placeholder #4 — Jalan sore dan langit senja yang cantik, tapi tetap kalah cantik sama orang di sampingku.",
@@ -88,7 +88,7 @@ window.BIRTHDAY_CONFIG = {
       tilt: 2.3,
     },
     {
-      src: "./assets/photos/photo-5.svg",
+      src: "./assets/photos/photo-5.jpg",
       caption: "Caught in a candid smile",
       story:
         "Placeholder #5 — Foto candid yang nggak sengaja kepencet tapi malah jadi salah satu momen paling gemas.",
